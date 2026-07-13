@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎂 Alex's Birthday Adventure 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Fredoka',sans-serif;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    background:linear-gradient(
+        180deg,
+        #dff6ff,
+        #c8efff,
+        #b5e6ff
+    );
+
+}
+
+
+
+.cloud{
+
+    position:fixed;
+    font-size:55px;
+    opacity:.8;
+    animation:cloudMove linear infinite;
+
+}
+
+.cloud1{
+
+    top:30px;
+    left:-200px;
+    animation-duration:28s;
+
+}
+
+.cloud2{
+
+    top:130px;
+    left:-350px;
+    animation-duration:35s;
+
+}
+
+.cloud3{
+
+    top:240px;
+    left:-150px;
+    animation-duration:30s;
+
+}
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:translateX(calc(100vw + 500px));
+
+    }
+
+}
+
+
+
+.container{
+
+    text-align:center;
+    z-index:5;
+
+}
+
+h1{
+
+    color:#2d90d3;
+
+    font-size:42px;
+
+    text-shadow:
+    2px 2px white;
+
+    margin-bottom:10px;
+
+}
+
+.instructions{
+
+    color:#3579a8;
+
+    margin-bottom:15px;
+
+}
+
+#game{
+
+    width:420px;
+    height:420px;
+
+    background:white;
+
+    border-radius:25px;
+
+    border:5px solid #86d8ff;
+
+    position:relative;
+
+    overflow:hidden;
+
+    margin:auto;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+
+    transition:.6s;
+
+}
+
+
+
+#player{
+
+    position:absolute;
+
+    left:20px;
+    top:20px;
+
+    font-size:34px;
+
+    transition:
+    left .12s,
+    top .12s;
+
+}
+
+
+
+#cake{
+
+    position:absolute;
+
+    left:360px;
+    top:360px;
+
+    font-size:36px;
+
+    animation:bounce 1s infinite;
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+}
+
+
+
+.obstacle{
+
+    position:absolute;
+
+    font-size:34px;
+
+    animation:sway 2s ease-in-out infinite;
+
+}
+
+@keyframes sway{
+
+0%{
+
+transform:rotate(-3deg);
+
+}
+
+50%{
+
+transform:rotate(3deg);
+
+}
+
+100%{
+
+transform:rotate(-3deg);
+
+}
+
+}
+
+
+
+button{
+
+    background:#75d6ff;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    margin-top:15px;
+
+}
+
+button:hover{
+
+    transform:scale(1.08);
+
+    background:#4ec5ff;
+
+}
+
+
+
+#winMessage{
+
+display:none;
+
+animation:appear .8s;
+
+}
+
+@keyframes appear{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+#timer{
+
+margin-top:12px;
+
+font-size:20px;
+
+color:#3579a8;
+
+}
+
+
+
+.balloon{
+
+position:fixed;
+
+font-size:42px;
+
+animation:float 6s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(100vh);
+
+}
+
+to{
+
+transform:translateY(-120vh);
+
+}
+
+}
+#startScreen{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+display:flex;
+flex-direction:column;
+
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(180deg,#dff6ff,#bdeaff);
+
+text-align:center;
+
+z-index:1000;
+
+padding:30px;
+
+}
+
+#startScreen h1{
+
+font-size:48px;
+color:#2d90d3;
+
+margin-bottom:20px;
+
+}
+
+#startScreen h2{
+
+color:#3579a8;
+
+margin-bottom:25px;
+
+}
+
+#startScreen p{
+
+font-size:22px;
+
+line-height:1.8;
+
+margin-bottom:30px;
+
+color:#3b6d92;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+<div class="cloud cloud3">☁️</div>
+
+<div id="startScreen">
+
+    <h1>🎂 Alex's Birthday Adventure 🎂</h1>
+
+    <h2>Can you help Alex  (* wink wink *) on his journey to find his birthday cake?</h2>
+
+    <p>
+        🌳 Avoid the trees.<br><br>
+        🎂 Find the birthday cake.<br><br>
+        ⌨️ Use the <strong>Arrow Keys</strong> or <strong>W A S D (don't)</strong> to move.
+    </p>
+
+    <button onclick="startGame()">
+         Start Adventure💋
+    </button>
+
+</div>
+<div class="container" id="gameContainer" style="display:none;">
+
+<h1>🎂 Alex's Birthday Adventure 🎂</h1>
+
+<p class="instructions">
+Help Alex find his birthday cake!
+</p>
+
+<div id="timer">
+Time: <span id="seconds">0</span>s
+</div>
+
+<div id="game">
+
+<div id="player">🙂</div>
+
+<div id="cake">🎂</div>
+
+
+
+</div>
+
+<div id="winMessage">
+
+<h2>🎉 HAPPY BIRTHDAY ALEX!! 🎉</h2>
+
+<h3>You found the cake! 🎂</h3>
+
+<p>
+
+I HOPE this year brings you
+ALOT of happiness, ME, A LOVER, height heu heu (i'm taller btw)
+
+🥳🎂🎈💋
+
+</p>
+<button onclick="window.open('https://youtu.be/CZ9WIZxhodo?si=6pik2aaE_UdzZvL0', '_blank')">
+🎵 Play Birthday Song
+</button>
+<button onclick="location.reload()">
+
+Play Again
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<audio
+id="music"
+src="music.mp3">
+</audio>
+
+<audio
+id="step"
+src="step.mp3">
+</audio>
+
+<script>
+
+const game = document.getElementById("game");
+const player = document.getElementById("player");
+const cake = document.getElementById("cake");
+const winMessage = document.getElementById("winMessage");
+
+const music = document.getElementById("music");
+const step = document.getElementById("step");
+
+let x = 20;
+let y = 20;
+
+let frame = 0;
+const frames = ["🚶","🏃"];
+
+let seconds = 0;
+let gameWon = false;
+
+setInterval(function(){
+
+    if(!gameWon){
+
+        seconds++;
+        document.getElementById("seconds").innerHTML = seconds;
+
+    }
+
+},1000);
+
+
+
+const obstacles=[];
+
+function randomPosition(){
+
+    return Math.floor(Math.random()*18)*20;
+
+}
+
+for(let i=0;i<7;i++){
+
+    let tx=randomPosition();
+    let ty=randomPosition();
+
+    if(
+        (tx<80 && ty<80) ||
+        (tx>300 && ty>300)
+    ){
+
+        i--;
+        continue;
+
+    }
+
+    obstacles.push({
+        x:tx,
+        y:ty
+    });
+
+}
+
+obstacles.forEach(function(tree){
+
+    const t=document.createElement("div");
+
+    t.className="obstacle";
+
+    t.innerHTML="🌳";
+
+    t.style.left=tree.x+"px";
+    t.style.top=tree.y+"px";
+
+    game.appendChild(t);
+
+});
+
+
+
+document.addEventListener("keydown",function(e){
+
+if(gameWon) return;
+
+let newX=x;
+let newY=y;
+
+switch(e.key){
+
+case "ArrowUp":
+case "w":
+case "W":
+
+newY-=20;
+break;
+
+case "ArrowDown":
+case "s":
+case "S":
+
+newY+=20;
+break;
+
+case "ArrowLeft":
+case "a":
+case "A":
+
+newX-=20;
+break;
+
+case "ArrowRight":
+case "d":
+case "D":
+
+newX+=20;
+break;
+
+default:
+return;
+
+}
+
+newX=Math.max(0,Math.min(380,newX));
+newY=Math.max(0,Math.min(380,newY));
+
+let blocked=false;
+
+obstacles.forEach(function(tree){
+
+    if(tree.x===newX && tree.y===newY){
+
+        blocked=true;
+
+    }
+
+});
+
+if(blocked) return;
+
+x=newX;
+y=newY;
+
+frame=(frame+1)%2;
+
+player.innerHTML=frames[frame];
+
+player.style.left=x+"px";
+player.style.top=y+"px";
+
+if(step){
+
+    step.currentTime=0;
+
+    step.play().catch(()=>{});
+
+}
+
+checkWin();
+
+});
+
+
+
+function checkWin(){
+
+if(Math.abs(x-360)<=20 && Math.abs(y-360)<=20){
+
+gameWon=true;
+step.pause();
+step.currentTime = 0;
+game.style.transform="scale(.85)";
+game.style.opacity="0";
+
+setTimeout(function(){
+
+game.style.display="none";
+
+document.querySelector(".instructions").style.display="none";
+
+document.getElementById("timer").style.display="none";
+
+winMessage.style.display="block";
+
+launchBalloons();
+
+launchConfetti();
+
+if(music){
+
+music.play().catch(()=>{});
+
+}
+
+},700);
+
+}
+
+}
+
+
+
+function launchBalloons(){
+
+for(let i=0;i<18;i++){
+
+const b=document.createElement("div");
+
+b.className="balloon";
+
+b.innerHTML=["🎈","🎉","💋","⭐", "🐳", "🦈"][Math.floor(Math.random()*6)];
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.animationDelay=(Math.random()*2)+"s";
+
+b.style.fontSize=(30+Math.random()*25)+"px";
+
+document.body.appendChild(b);
+
+}
+
+}
+
+
+
+function launchConfetti(){
+
+for(let i=0;i<120;i++){
+
+const c=document.createElement("div");
+
+c.innerHTML=["🎊","✨","⭐","💙","🩵"][Math.floor(Math.random()*5)];
+
+c.style.position="fixed";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.top="-20px";
+
+c.style.fontSize=(15+Math.random()*15)+"px";
+
+c.style.transition="4s linear";
+
+document.body.appendChild(c);
+
+setTimeout(function(){
+
+c.style.top="110vh";
+
+c.style.transform="rotate(720deg)";
+
+},50);
+
+setTimeout(function(){
+
+c.remove();
+
+},4500);
+
+}
+
+}
+function startGame(){
+
+document.getElementById("startScreen").style.display="none";
+
+document.getElementById("gameContainer").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
